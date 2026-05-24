@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abbreviated Tender Offer Periods: The 2015 No-Action Letter and the 2026 Exemptive Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* =====================================================
+   DESIGN TOKENS
+   ===================================================== */
+:root {
+  --bg:           #FFFFFF;
+  --body-text:    #1A1A1A;
+  --accent:       #1B3A6B;
+  --accent-light: #EDF2FA;
+  --accent-mid:   #3A5F99;
+  --border:       #D0D8E8;
+  --muted:        #5A6070;
+  --table-alt:    #F5F8FD;
+  --table-head:   #1B3A6B;
+  --rule-line:    #C8D4E8;
+  --callout-bg:   #F7F9FD;
+  --lead-color:   #1B3A6B;
+  --fn-bg:        #1C2E50;
+  --fn-text:      #FFFFFF;
+  --summary-bg:   #F2F5FB;
+  --summary-bdr:  #1B3A6B;
+  --toc-width:    230px;
+  --content-max:  800px;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body:    'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  scroll-padding-top: 1.5rem;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--body-text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--accent-mid); }
+
+/* =====================================================
+   MASTHEAD
+   ===================================================== */
+.masthead {
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 3rem 2rem 2.5rem;
+  padding-left: max(2rem, env(safe-area-inset-left));
+  padding-right: max(2rem, env(safe-area-inset-right));
+}
+
+.masthead-inner {
+  max-width: calc(var(--toc-width) + var(--content-max) + 3rem);
+  margin: 0 auto;
+}
+
+.masthead-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 1.1rem;
+}
+
+.masthead h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  max-width: 720px;
+}
+
+.masthead-sub {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.78);
+  margin-top: 0.6rem;
+}
+
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.7);
+}
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: calc(var(--toc-width) + var(--content-max) + 3rem);
+  margin: 0 auto;
+  padding: 0 2rem;
+  padding-left: max(2rem, env(safe-area-inset-left));
+  padding-right: max(2rem, env(safe-area-inset-right));
+  gap: 3rem;
+}
+
+/* =====================================================
+   TABLE OF CONTENTS
+   ===================================================== */
+.toc-sidebar {
+  flex: 0 0 var(--toc-width);
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 2rem 0;
+  scrollbar-width: thin;
+}
+
+.toc-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+}
+
+.toc-list li { margin-bottom: 0.1rem; }
+
+.toc-list a {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+  border-left: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  border-radius: 0 3px 3px 0;
+}
+
+.toc-list a:hover {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.toc-list a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+
+.toc-list .toc-sub a {
+  font-size: 0.76rem;
+  padding-left: 1.4rem;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+.paper-body {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--content-max);
+  padding: 2.5rem 0 4rem;
+}
+
+/* =====================================================
+   EXECUTIVE SUMMARY
+   ===================================================== */
+.exec-summary {
+  background: var(--summary-bg);
+  border-left: 4px solid var(--summary-bdr);
+  padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+  margin-bottom: 3rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.exec-summary-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.exec-summary p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--body-text);
+}
+
+.exec-summary p + p { margin-top: 0.8rem; }
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+.section { margin-bottom: 3.5rem; }
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-mid);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+h2.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px solid var(--rule-line);
+}
+
+h3.subsection-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--body-text);
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+.lead-sentence {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--lead-color);
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+/* =====================================================
+   CONDITION BOXES
+   ===================================================== */
+.condition-block {
+  background: var(--callout-bg);
+  border-left: 3px solid var(--accent);
+  padding: 1.25rem 1.4rem;
+  margin: 1.5rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.condition-block-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.condition-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: condition-counter;
+}
+
+.condition-list li {
+  counter-increment: condition-counter;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.condition-list li:last-child { margin-bottom: 0; }
+
+.condition-list li::before {
+  content: counter(condition-counter);
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-top: 0.2rem;
+}
+
+.condition-term {
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* =====================================================
+   COMPARISON TABLE
+   ===================================================== */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: 0 1px 4px rgba(27,58,107,0.07);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.compare-table caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 0.8rem 1rem 0.4rem;
+  caption-side: top;
+}
+
+.compare-table thead th {
+  background: var(--table-head);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.compare-table thead th:first-child {
+  width: 28%;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.compare-table tbody tr:nth-child(even) { background: var(--table-alt); }
+.compare-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+
+.compare-table tbody tr:hover { background: #E8EEF8; transition: background 0.12s; }
+
+.compare-table td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--body-text);
+}
+
+.compare-table td:first-child {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.compare-table tbody tr:last-child td { border-bottom: none; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+  padding: 0.15em 0.5em;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.tag-yes  { background: #D4EDDA; color: #155724; }
+.tag-no   { background: #F8D7DA; color: #721C24; }
+.tag-cond { background: #FFF3CD; color: #856404; }
+
+/* =====================================================
+   FOOTNOTE REFERENCES
+   ===================================================== */
+.fn-ref {
+  position: relative;
+  display: inline;
+}
+
+.fn-ref a {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  vertical-align: super;
+  line-height: 0;
+  padding: 0 1px;
+}
+
+.fn-ref a:hover { color: var(--accent-mid); text-decoration: underline; }
+
+.fn-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fn-bg);
+  color: var(--fn-text);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  width: 300px;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  pointer-events: none;
+  white-space: normal;
+}
+
+.fn-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--fn-bg);
+}
+
+.fn-ref:hover .fn-tooltip { display: block; }
+
+/* =====================================================
+   RULE REFERENCES (monospace inline)
+   ===================================================== */
+.rule-ref {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   ENDNOTES
+   ===================================================== */
+.endnotes {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1.5px solid var(--rule-line);
+}
+
+.endnotes-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.endnote-list {
+  list-style: none;
+  padding: 0;
+}
+
+.endnote-list li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.endnote-list li:target { background: #FFF9E6; padding: 4px 6px; border-radius: 3px; }
+
+.fn-num {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  font-weight: 500;
+  min-width: 1.4rem;
+  padding-top: 0.2rem;
+}
+
+.backlink {
+  font-size: 0.65rem;
+  color: var(--accent-mid);
+  text-decoration: none;
+  margin-left: 0.25rem;
+  opacity: 0.7;
+}
+.backlink:hover { opacity: 1; }
+
+/* =====================================================
+   DISCLAIMER
+   ===================================================== */
+.disclaimer {
+  margin-top: 3rem;
+  padding: 1.4rem 1.5rem;
+  background: #F6F6F6;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  line-height: 1.6;
+  color: #666;
+  font-family: var(--font-body);
+}
+
+.disclaimer strong { color: #444; }
+
+/* =====================================================
+   PRINT STYLES
+   ===================================================== */
+@media print {
+  .toc-sidebar { display: none; }
+  .layout { display: block; }
+  .masthead { background: #FFFFFF; color: var(--body-text); border-bottom: 2pt solid #000; }
+  .masthead h1 { color: var(--body-text); }
+  .masthead-label, .masthead-sub, .masthead-meta { color: var(--muted); }
+  .fn-tooltip { display: none !important; }
+  body { font-size: 10pt; }
+  a { color: #000; text-decoration: none; }
+  .table-wrapper { border: 1pt solid #CCC; }
+  .compare-table thead th { background: #333; color: #FFF; }
+  @page { margin: 2.5cm 3cm; }
+}
+
+/* =====================================================
+   MOBILE TOC TOGGLE BUTTON
+   (injected by JS on mobile; hidden on desktop)
+   ===================================================== */
+.toc-toggle {
+  display: none;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  margin: 1rem 0 0;
+  background: var(--accent-light);
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: left;
+  letter-spacing: 0.01em;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.toc-toggle:hover,
+.toc-toggle:focus-visible {
+  background: #dce7f5;
+  border-color: var(--accent);
+  outline: none;
+}
+.toc-toggle-arrow {
+  float: right;
+  transition: transform 0.2s;
+  font-style: normal;
+}
+.toc-toggle.open .toc-toggle-arrow { transform: rotate(180deg); }
+
+/* =====================================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ===================================================== */
+@media (pointer: coarse) {
+  /* Disable hover-only tooltips on touch screens */
+  .fn-tooltip { display: none !important; }
+
+  /* Enlarge footnote tap targets */
+  .fn-ref a {
+    padding: 4px 4px;
+    font-size: 0.7rem;
+    display: inline-block;
+    min-width: 18px;
+    text-align: center;
+    vertical-align: super;
+  }
+
+  /* Enlarge TOC link tap targets */
+  .toc-list a { min-height: 40px; display: flex; align-items: center; }
+}
+
+/* =====================================================
+   TABLET / STACKED LAYOUT  ≤ 900px
+   ===================================================== */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    padding: 0 1.25rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    gap: 0;
+  }
+
+  /* TOC becomes a collapsible drawer */
+  .toc-sidebar {
+    position: static;
+    flex: none;
+    width: 100%;
+    max-height: none;
+    padding: 0;
+    overflow-y: visible;
+  }
+
+  .toc-label { display: none; }
+  .toc-toggle { display: block; }
+
+  .toc-list {
+    display: none;   /* JS toggles this to block */
+    padding: 0.5rem 0 1rem;
+    border-left: none;
+  }
+  .toc-list.toc-open { display: block; }
+
+  .toc-list li { margin-bottom: 0; }
+  .toc-list .toc-sub li { margin-bottom: 0; }
+
+  .toc-list a {
+    border-left: none;
+    border-bottom: 1px solid var(--rule-line);
+    border-radius: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.83rem;
+    background: none;
+  }
+  .toc-list a:hover,
+  .toc-list a.active {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding-left: calc(0.75rem - 3px);
+    color: var(--accent);
+  }
+  .toc-list .toc-sub a { padding-left: 1.5rem; font-size: 0.78rem; }
+  .toc-list .toc-sub a.active { padding-left: calc(1.5rem - 3px); }
+
+  .paper-body { padding: 1.5rem 0 3rem; }
+
+  .fn-tooltip { width: 220px; font-size: 0.7rem; }
+
+  /* Slightly compress section spacing */
+  .section { margin-bottom: 2.75rem; }
+}
+
+/* =====================================================
+   CARD TABLE  ≤ 660px
+   ===================================================== */
+@media (max-width: 660px) {
+  /* Hide the thead; show column labels inline via data-label */
+  .compare-table thead { display: none; }
+
+  .compare-table tbody tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(27,58,107,0.07);
+  }
+
+  /* Dimension cell becomes a card header */
+  .compare-table td:first-child {
+    display: block;
+    background: var(--table-head);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: normal;
+    padding: 0.65rem 0.9rem;
+    border-bottom: none;
+  }
+
+  /* Value cells stack below the header */
+  .compare-table td:not(:first-child) {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--rule-line);
+    font-size: 0.85rem;
+  }
+
+  .compare-table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+  }
+
+  .compare-table tbody tr:last-child td:last-child { border-bottom: none; }
+
+  /* Alternate row banding doesn't apply to card view */
+  .compare-table tbody tr:nth-child(even),
+  .compare-table tbody tr:nth-child(odd) { background: transparent; }
+  .compare-table tbody tr:hover { background: transparent; }
+
+  /* Table wrapper: remove border since cards have their own */
+  .table-wrapper { border: none; box-shadow: none; background: transparent; }
+}
+
+/* =====================================================
+   SMALL PHONES  ≤ 480px
+   ===================================================== */
+@media (max-width: 480px) {
+  html { font-size: 15px; }
+
+  .masthead {
+    padding: 1.75rem 1.1rem 1.5rem;
+    padding-left: max(1.1rem, env(safe-area-inset-left));
+    padding-right: max(1.1rem, env(safe-area-inset-right));
+  }
+
+  .masthead h1 { font-size: 1.5rem; line-height: 1.25; }
+  .masthead-sub { font-size: 0.95rem; }
+  .masthead-meta {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.68rem;
+  }
+
+  .layout {
+    padding: 0 1rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  h2.section-title { font-size: 1.25rem; }
+  h3.subsection-title { font-size: 1.05rem; }
+
+  .exec-summary { padding: 1.1rem 1.1rem 1.1rem 1rem; }
+  .condition-block { padding: 1rem 1rem 1rem 0.9rem; }
+
+  .condition-list li::before {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .condition-list li { gap: 0.65rem; font-size: 0.88rem; }
+
+  .endnote-list li { font-size: 0.77rem; }
+
+  .disclaimer { font-size: 0.7rem; padding: 1.1rem; }
+}
+
+/* =====================================================
+   DIVIDER
+   ===================================================== */
+.section-divider {
+  height: 1px;
+  background: var(--rule-line);
+  margin: 2.5rem 0;
+  opacity: 0.6;
+}
+
+/* =====================================================
+   HIGHLIGHT
+   ===================================================== */
+mark {
+  background: rgba(27,58,107,0.08);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     MASTHEAD
+     ================================================================ -->
+<header class="masthead" id="top">
+  <div class="masthead-inner">
+    <div class="masthead-label">White Paper &bull; Securities Regulation</div>
+    <h1>Abbreviated Tender Offer Periods: The 2015 No-Action Letter and the 2026 Exemptive Order</h1>
+    <div class="masthead-sub">A Practitioner's Guide for Corporate Actions Counsel</div>
+    <div class="masthead-meta">
+      <span>Prepared by Ted Nawrocki</span>
+      <span>May 2026</span>
+      <span>Securities Exchange Act of 1934 &bull; Regulation 14D &bull; Rule 13e-4 &bull; Rule 14e-1</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================
+     LAYOUT
+     ================================================================ -->
+<div class="layout">
+
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc-sidebar" aria-label="Table of Contents">
+    <div class="toc-label">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#exec-summary">Executive Summary</a></li>
+      <li><a href="#sec-1">1. The Rule-Based Framework</a></li>
+      <ul class="toc-sub">
+        <li><a href="#sec-1-1">1.1 Rule 14e-1 Origins</a></li>
+        <li><a href="#sec-1-2">1.2 The Pre-2015 Regime</a></li>
+      </ul>
+      <li><a href="#sec-2">2. The Debt Track: 2015</a></li>
+      <ul class="toc-sub">
+        <li><a href="#sec-2-1">2.1 Genesis</a></li>
+        <li><a href="#sec-2-2">2.2 Scope</a></li>
+        <li><a href="#sec-2-3">2.3 Conditions</a></li>
+        <li><a href="#sec-2-4">2.4 Exchange Offers</a></li>
+        <li><a href="#sec-2-5">2.5 Practical Constraints</a></li>
+      </ul>
+      <li><a href="#sec-3">3. The Equity Track: 2026</a></li>
+      <ul class="toc-sub">
+        <li><a href="#sec-3-1">3.1 Genesis &amp; Authority</a></li>
+        <li><a href="#sec-3-2">3.2 Three Practical Lanes</a></li>
+        <li><a href="#sec-3-3">3.3 Reporting-Company Conditions</a></li>
+        <li><a href="#sec-3-4">3.4 Non-Reporting Company Conditions</a></li>
+        <li><a href="#sec-3-5">3.5 Excluded Transactions</a></li>
+        <li><a href="#sec-3-6">3.6 Reservation of Rights</a></li>
+      </ul>
+      <li><a href="#sec-4">4. Comparative Analysis</a></li>
+      <li><a href="#sec-5">5. Where Counsel Can Get Tripped Up</a></li>
+      <li><a href="#sec-6">6. Corporate Actions &amp; Market Plumbing</a></li>
+      <li><a href="#sec-7">7. Conclusion</a></li>
+      <li><a href="#endnotes">Notes &amp; Citations</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="paper-body" id="main-content">
+
+    <!-- EXECUTIVE SUMMARY -->
+    <div class="exec-summary" id="exec-summary">
+      <div class="exec-summary-label">Executive Summary</div>
+      <p>The tender offer rules have long imposed a rule-based 20-business-day minimum offering period that often fits awkwardly with straightforward, institutional, or fully financed transactions. For debt securities, the Division of Corporation Finance addressed that friction through a series of no-action letters culminating in the <strong>2015 No-Action Letter</strong> (formally, <em>Abbreviated Tender or Exchange Offers for Non-Convertible Debt Securities</em>, January 23, 2015), which permits qualifying non-convertible debt tender and exchange offers to proceed on a five-business-day timeline. For equity securities, the comparable modernization arrived only in 2026, when the Division issued the <strong>2026 Exemptive Order</strong> (formally, <em>Exemptive Order for Tender Offers for Equity Securities</em>, April 16, 2026), permitting certain fixed-price cash equity tender offers to remain open for as few as 10 business days.</p>
+      <p>The two instruments are related but not interchangeable. The 2015 letter is staff-level enforcement forbearance from Rules 14e-1(a) and 14e-1(b) for qualifying non-convertible debt offers. The 2026 order is formal exemptive relief from specified Exchange Act rules, namely Rules 13e-4(f)(1) and 14e-1(a) and (b), for qualifying equity offers. Importantly, the 2026 order does more than shorten the initial offer period. It also provides conditional relief from the ordinary Rule 14e-1(b) extension mechanics by establishing shorter notice periods for changes in consideration, percentage sought, and other material terms. Both instruments are conditional. Both preserve the rule-based 20-business-day framework as the default. And both require counsel to perform a careful pre-commencement eligibility analysis rather than treating shortened offer periods as automatic. For transaction counsel, the question is whether the offer qualifies. For corporate actions professionals, the question is whether the market infrastructure can absorb the compressed timeline without creating avoidable processing risk.</p>
+    </div>
+
+    <!-- ======================== SECTION 1 ======================== -->
+    <section class="section" id="sec-1">
+      <span class="section-number">Section 1</span>
+      <h2 class="section-title">The Rule-Based 20-Business-Day Framework</h2>
+
+      <h3 class="subsection-title" id="sec-1-1">1.1 Origins of Rule 14e-1</h3>
+
+      <p class="lead-sentence">To understand the significance of abbreviated offer period relief, it is necessary to begin with the rule that makes such relief necessary.</p>
+
+      <p><span class="rule-ref">Rule 14e-1(a)</span> under the Securities Exchange Act of 1934, promulgated by the Commission pursuant to Section 14(e) of the Exchange Act, requires that no tender offeror make a tender offer unless the offer remains open for a minimum period of at least 20 business days from the date the offer is first published, sent, or given to security holders.<span class="fn-ref"><a href="#fn1" id="fn-ref-1">1</a><span class="fn-tooltip">17 C.F.R. &sect; 240.14e-1(a). The rule applies to all tender offers for equity and debt securities subject to Regulation 14E.</span></span> <span class="rule-ref">Rule 14e-1(b)</span> supplements this requirement by mandating that the offer remain open for at least 10 additional business days following any increase or decrease in the consideration offered or the percentage of the class of securities being sought, subject to limited exceptions.<span class="fn-ref"><a href="#fn2" id="fn-ref-2">2</a><span class="fn-tooltip">17 C.F.R. &sect; 240.14e-1(b).</span></span></p>
+
+      <p>The 20-business-day minimum is a regulatory requirement established by Commission rule, not a direct statutory mandate. The Exchange Act authorizes the Commission to regulate tender offers through Section 14(e), and the Commission exercised that authority in promulgating Rules 14e-1(a) and 14e-1(b). This distinction matters: exemptive relief operates against the rules, not the statute itself.</p>
+
+      <p>The requirement was designed to ensure that security holders have adequate time to evaluate the terms of a tender offer and reach an informed decision about whether to tender. The Commission's rationale, developed in the period following the Williams Act of 1968, was that the structural pressures inherent in a tender offer, including the risk of proration in oversubscribed offers and the prospect of losing a premium if the holder waits too long, could induce hasty and uninformed tendering decisions absent a meaningful deliberation period.</p>
+
+      <p><span class="rule-ref">Rule 14e-1(a)</span> applies uniformly to tender offers for both equity and debt securities. For several decades, its uniform application created friction in categories of transactions where the investor protection rationale for a full 20-business-day period was, at a minimum, open to question.</p>
+
+      <h3 class="subsection-title" id="sec-1-2">1.2 The Pre-2015 Regime: The Goldman Sachs and Salomon Brothers Letters</h3>
+
+      <p class="lead-sentence">Beginning in 1986, the Division addressed this friction through a series of no-action letters permitting abbreviated tender offer periods for a narrow class of debt securities.</p>
+
+      <p>Three foundational letters established the pre-2015 framework for abbreviated debt tender offers:</p>
+
+      <ul style="list-style:disc; padding-left:1.5rem; margin-bottom:1rem; line-height:1.75; font-size:0.95rem;">
+        <li style="margin-bottom:0.5rem;"><em>SEC No-Action Letter, Goldman, Sachs &amp; Co.</em> (March 26, 1986)</li>
+        <li style="margin-bottom:0.5rem;"><em>SEC No-Action Letter, Salomon Brothers Inc.</em> (March 12, 1986)</li>
+        <li style="margin-bottom:0.5rem;"><em>SEC No-Action Letter, Salomon Brothers Inc.</em> (October 1, 1990)</li>
+      </ul>
+
+      <p>These letters permitted abbreviated tender offer periods for investment-grade non-convertible debt securities, allowing such offers to remain open for as few as seven to ten days rather than the full 20 business days required by Rule 14e-1(a).<span class="fn-ref"><a href="#fn3" id="fn-ref-3">3</a><span class="fn-tooltip">SEC No-Action Letter, Goldman, Sachs &amp; Co. (Mar. 26, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Mar. 12, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Oct. 1, 1990). Each is referenced in and expressly superseded by the 2015 No-Action Letter.</span></span> The underlying premise was that institutional holders of investment-grade debt securities are sophisticated market participants who, given the typically modest premiums offered in debt tender offers and the nature of the instruments involved, do not require the full period to make informed tendering decisions.</p>
+
+      <p>That premise had a notable limitation built into it: the relief extended only to investment-grade securities. Non-investment-grade (high yield) debt issuers remained subject to the full 20-business-day requirement of Rule 14e-1(a), creating a two-tier regulatory structure tied to credit rating. As institutional ownership of high-yield debt securities expanded substantially through the late 1990s and 2000s, the rationale for that distinction became increasingly difficult to defend. By the early 2010s, the investor base for high-yield debt was, in terms of sophistication and information access, largely indistinguishable from that for investment-grade debt.</p>
+
+      <p>For equity securities, there was no generally available framework for U.S. equity tender offers to proceed on a shortened timeline comparable to the abbreviated debt tender offer regime, although the SEC had granted individualized relief in certain circumstances, including in connection with tender offers for equity securities of certain foreign issuers. The rule-based 20-business-day minimum under Rules 14e-1(a) and 13e-4(f)(1)(i) applied as the default in all other circumstances.</p>
+    </section>
+
+    <!-- ======================== SECTION 2 ======================== -->
+    <section class="section" id="sec-2">
+      <span class="section-number">Section 2</span>
+      <h2 class="section-title">The Debt Track: The 2015 No-Action Letter</h2>
+
+      <h3 class="subsection-title" id="sec-2-1">2.1 Genesis</h3>
+
+      <p class="lead-sentence">On January 23, 2015, the Division of Corporation Finance issued the <em>Abbreviated Tender or Exchange Offers for Non-Convertible Debt Securities</em> no-action letter, superseding the three prior letters and establishing a new unified framework for shortened debt tender offer periods.</p>
+
+      <p>The letter was submitted to the Division by a consortium of nationally recognized law firms, reflecting broad practitioner consensus that the pre-existing guidance was overdue for revision. The Credit Roundtable, representing institutional holders of investment-grade and high-yield debt, filed a supportive letter with the Division, and the breadth of that coalition was itself part of the basis on which the Division granted relief.<span class="fn-ref"><a href="#fn4" id="fn-ref-4">4</a><span class="fn-tooltip">Division of Corporation Finance, U.S. Securities and Exchange Commission, Abbreviated Tender or Exchange Offers for Non-Convertible Debt Securities (Jan. 23, 2015), https://www.sec.gov/divisions/corpfin/cf-noaction/2015/abbreviated-offers-debt-securities012315-sec14.pdf [hereinafter 2015 No-Action Letter].</span></span></p>
+
+      <p>The Division confirmed that it would not recommend enforcement action under <span class="rule-ref">Rules 14e-1(a)</span> and <span class="rule-ref">14e-1(b)</span> to the Commission if an offeror conducted a qualifying "Five Business Day Tender Offer" meeting the conditions described in the letter. That confirmation was effective immediately and applied to offers commencing after January 23, 2015.</p>
+
+      <p>The letter also made clear that offers commencing after its effective date could no longer rely on the Goldman, Sachs and Salomon Brothers letters; those letters were superseded in their entirety. Issuers conducting abbreviated tender offers were required either to satisfy the new conditions or to conduct a full 20-business-day offer.<span class="fn-ref"><a href="#fn5" id="fn-ref-5">5</a><span class="fn-tooltip">2015 No-Action Letter, supra note 4 (expressly superseding SEC No-Action Letter, Goldman, Sachs &amp; Co. (Mar. 26, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Mar. 12, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Oct. 1, 1990), and "any similar letters").</span></span></p>
+
+      <h3 class="subsection-title" id="sec-2-2">2.2 Scope</h3>
+
+      <p>The 2015 No-Action Letter extends the abbreviated offer period to non-convertible debt securities regardless of credit rating. This departure from the investment-grade-only framework of the prior letters is the letter's most significant substantive expansion. High-yield debt issuers gained access to an abbreviated timeline for the first time, subject to the same conditions applicable to investment-grade issuers.</p>
+
+      <p>A "Five Business Day Tender Offer" under the letter may take the form of: (a) an all-cash tender offer, (b) an exchange offer for Qualified Debt Securities, or (c) a combination of both. The minimum offer period of five business days represents a 75 percent reduction from the rule-based 20-business-day minimum prescribed by Rule 14e-1(a).</p>
+
+      <h3 class="subsection-title" id="sec-2-3">2.3 Conditions</h3>
+
+      <p>To qualify as a Five Business Day Tender Offer, all of the following conditions must be satisfied concurrently:</p>
+
+      <div class="condition-block">
+        <div class="condition-block-title">Eligibility Conditions — 2015 No-Action Letter</div>
+        <ol class="condition-list">
+          <li>
+            <div><span class="condition-term">Type of security.</span> The offer must be made for a class or series of non-convertible debt securities. Convertible debt and equity securities are excluded from the scope of the letter.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Offeror identity.</span> The offer must be made by the issuer of the subject debt, a direct or indirect wholly owned subsidiary of the issuer, or a parent company that directly or indirectly owns 100 percent of the issuer's capital stock (other than directors' qualifying shares).</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Consideration.</span> The offer must be made for consideration consisting solely of cash, "Qualified Debt Securities," or a combination. Qualified Debt Securities are non-convertible debt securities identical in all material respects to the tendered securities (including with respect to issuer, guarantors, collateral, lien priority, covenants, and other terms) except for maturity date, interest payment and record dates, redemption provisions, and interest rate, provided that such securities bear interest payable solely in cash and have a weighted average life to maturity longer than that of the tendered securities.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Any and all.</span> The offer must be for any and all of the subject debt securities outstanding. Partial offers below 100 percent of the outstanding principal do not qualify. Note, however, that the Division has confirmed in published guidance that minimum tender conditions are permissible notwithstanding the "any and all" requirement.<span class="fn-ref"><a href="#fn6" id="fn-ref-6">6</a><span class="fn-tooltip">Division of Corporation Finance, Tender Offer Rules and Schedules, Compliance and Disclosure Interpretations (C&amp;DI) (confirming that abbreviated offers may contain minimum tender conditions notwithstanding the "any and all" requirement), https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/tender-offer-rules-schedules.</span></span></div>
+          </li>
+          <li>
+            <div><span class="condition-term">Open to all holders.</span> The offer must be open to all holders of the subject debt securities.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">No consent solicitation.</span> The offer may not be made in connection with a solicitation of consents to amend the indenture or other agreement governing the subject debt securities. This condition prevents the abbreviated window from being used to coerce bondholder consent to covenant modifications.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">No default or bankruptcy.</span> The offer may not proceed if: (i) a default or event of default exists under any indenture or material credit agreement to which the issuer is a party; (ii) the issuer is subject to pending bankruptcy proceedings or has commenced a solicitation of consents for a pre-packaged bankruptcy; or (iii) the board of directors has authorized discussions with creditors to effect a debt restructuring.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Financing restriction.</span> The offer may not be financed with the proceeds of "Senior Indebtedness," meaning indebtedness incurred to finance the offer consideration that is structurally senior to the tendered securities by virtue of its obligors, guarantors, collateral, lien priority, or shorter weighted average life to maturity.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Guaranteed delivery.</span> The offer must permit tenders through guaranteed delivery before expiration, with delivery of the actual securities to be completed no later than the close of business on the second business day after expiration.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Announcement by immediate widespread dissemination.</span> The offer must be announced at or before 10:00 a.m. Eastern time on the first business day of the five-business-day period by means of a press release disclosing the basic terms of the offer (including offeror identity, class of subject securities, type and amount of consideration, and expiration date) and containing an active hyperlink to copies of the offer to purchase, letter of transmittal, guaranteed delivery instructions, and other related documents. Exchange Act reporting companies must also file the press release on <span class="rule-ref">Form 8-K</span> before noon Eastern time on that first business day.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Material change notices.</span> Any change in the consideration offered must be disseminated by immediate widespread dissemination at least five business days before expiration. Any other material change must be disseminated at least three business days before expiration. Changes may require extensions of the offer period.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Withdrawal rights.</span> Tendering holders must retain withdrawal rights until the earlier of: (i) the expiration date; and (ii) the tenth business day after commencement in the case of an extended offer. Withdrawal rights are also required after the 60th business day after commencement if the offer has not been consummated.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">No early settlement.</span> The offeror may not pay consideration until promptly after expiration, consistent with <span class="rule-ref">Rule 14e-1(c)</span>.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">No extraordinary transaction.</span> The offer may not be made in anticipation of, in response to, or concurrently with: (i) a change of control or other extraordinary transaction such as a merger, reorganization, or sale of substantially all consolidated assets; (ii) another tender offer for the issuer's securities; (iii) a concurrent tender offer for another series of the issuer's debt if the effect would add obligors, guarantors, or collateral or shorten the weighted average life of that other series; or (iv) within ten business days after the first public announcement or consummation of a material acquisition or disposition that would require pro forma financial information under <span class="rule-ref">Regulation S-X</span>.</div>
+          </li>
+        </ol>
+      </div>
+
+      <h3 class="subsection-title" id="sec-2-4">2.4 Qualifying Exchange Offers</h3>
+
+      <p>Where Qualified Debt Securities are offered as consideration (whether alone or alongside cash), additional conditions apply beyond those listed above:</p>
+
+      <ul style="list-style:disc; padding-left:1.5rem; margin-bottom:1rem; line-height:1.75; font-size:0.95rem;">
+        <li style="margin-bottom:0.6rem;"><strong>Securities Act exemption.</strong> The exchange offer must be exempt from registration under the Securities Act of 1933.</li>
+        <li style="margin-bottom:0.6rem;"><strong>Eligible participants.</strong> The exchange offer must be restricted to Qualified Institutional Buyers (as defined in <span class="rule-ref">Rule 144A</span>) and non-U.S. persons within the meaning of <span class="rule-ref">Regulation S</span>.</li>
+        <li style="margin-bottom:0.6rem;"><strong>Cash alternative for non-eligible holders.</strong> Holders who are not Eligible Exchange Offer Participants (or their affiliates) must be offered a cash option in a fixed amount approximating the value of the Qualified Debt Securities being offered to institutional holders. That amount must be set at commencement of the offer.</li>
+      </ul>
+
+      <h3 class="subsection-title" id="sec-2-5">2.5 Practical Constraints Identified Post-2015</h3>
+
+      <p>The 2015 No-Action Letter introduced several conditions that created friction in practice, and the Division's acknowledgment that it would "monitor developments" signaled awareness of that tension.</p>
+
+      <p>The prohibition on concurrent consent solicitations eliminated the abbreviated offer period as a tool in classical liability management transactions that pair a tender offer with a covenant-stripping exercise. Issuers wishing to modify covenant packages while refinancing through a tender offer were required to run a full 20-business-day offer period.</p>
+
+      <p>The broad extraordinary transaction bar required careful analysis in any refinancing occurring near a corporate event. Investment-grade issuers, who under the pre-2015 regime had access to seven-to-ten-day offer periods without the letter's new conditions, found in certain circumstances that the new requirements left them unable to qualify for the abbreviated period at all, necessitating a 20-business-day offer.</p>
+
+      <p>The New York City Bar Association's Securities Regulation Committee submitted a letter to the Division in April 2026 recommending, among other things, revision of the consent solicitation prohibition, modification of the Senior Indebtedness financing bar, relaxation of the "any and all" requirement, and reconsideration of the extraordinary transaction bar.<span class="fn-ref"><a href="#fn7" id="fn-ref-7">7</a><span class="fn-tooltip">Securities Regulation Committee, New York City Bar Association, Recommendations for Exemptive Relief with Respect to the Tender Offer Rules (Apr. 10, 2026), https://www.nycbar.org/reports/recommendations-to-the-sec-on-tender-offer-rule-exemptive-relief/ [hereinafter NYC Bar Recommendations].</span></span> As of the date of this paper, those recommendations have not been acted upon, and the 2015 letter's conditions remain in effect as originally issued.</p>
+    </section>
+
+    <!-- ======================== SECTION 3 ======================== -->
+    <section class="section" id="sec-3">
+      <span class="section-number">Section 3</span>
+      <h2 class="section-title">The Equity Track: The 2026 Exemptive Order</h2>
+
+      <h3 class="subsection-title" id="sec-3-1">3.1 Genesis and Legal Authority</h3>
+
+      <p class="lead-sentence">On April 16, 2026, the Division of Corporation Finance issued the <em>Exemptive Order for Tender Offers for Equity Securities</em>, effective immediately upon issuance.</p>
+
+      <p>This instrument is structurally distinct from the 2015 No-Action Letter in two important respects that practitioners should note at the outset.</p>
+
+      <p>First, there is a material difference in legal form. A no-action letter reflects staff-level enforcement forbearance and does not express a legal conclusion on the validity of the conduct in question. By contrast, the 2026 instrument is a delegated exemptive order granting formal relief from specified Exchange Act rules, namely Rules 13e-4(f)(1) and 14e-1(a) and (b), subject to the conditions stated in the order.<span class="fn-ref"><a href="#fn8" id="fn-ref-8">8</a><span class="fn-tooltip">Securities Exchange Act of 1934 &sect;&sect; 14(d)(5), 14(d)(8)(C), 36(a), 15 U.S.C. &sect;&sect; 78n(d)(5), 78n(d)(8)(C), 78mm(a). Exemptive authority has been delegated by the Commission to the Division. See 17 C.F.R. &sect; 200.30-1(f)(16).</span></span> The order operates against specified Commission rules and does not exempt offerors from the statutory tender offer framework itself. The exemptive authority is subject to the Division's express reservation of the right to reconsider, modify, or withdraw.<span class="fn-ref"><a href="#fn9" id="fn-ref-9">9</a><span class="fn-tooltip">Division of Corporation Finance, U.S. Securities and Exchange Commission, Exemptive Order for Tender Offers for Equity Securities (Apr. 16, 2026), https://www.sec.gov/files/rules/exorders/2026/exemptive-order-tender-offers-equity-securities-041626.pdf [hereinafter 2026 Exemptive Order].</span></span></p>
+
+      <p>Second, the order addresses equity securities, a category for which there was no generally available framework for U.S. equity tender offers to proceed on a shortened timeline comparable to the abbreviated debt tender offer regime. Prior to the order, the Division had granted individualized relief in certain circumstances, including for tender offers for equity securities of certain foreign issuers, but broad abbreviated period relief for U.S. equity tender offers was not available on a general basis.</p>
+
+      <p>The Division articulated three rationales for the order: (i) addressing market inefficiencies created by the full 20-business-day minimum in straightforward transactions; (ii) aligning the regulatory framework with technological and market advances in the dissemination of material information; and (iii) reducing both offerors' and security holders' exposure to market fluctuations during extended offer periods.<span class="fn-ref"><a href="#fn10" id="fn-ref-10">10</a><span class="fn-tooltip">2026 Exemptive Order, supra note 9.</span></span></p>
+
+      <p>Market participants had long noted the anomaly whereby a complex high-yield debt tender could proceed in five business days while a board-approved, negotiated, all-cash acquisition tender offer for publicly traded equity shares required 20 business days irrespective of how straightforward the transaction was. The 2026 Exemptive Order addresses that asymmetry, in part.</p>
+
+      <h3 class="subsection-title" id="sec-3-2">3.2 Structure: Three Practical Lanes of Relief</h3>
+
+      <p>The order is formally organized around reporting and non-reporting companies, but for transaction counsel it functions across three distinct practical lanes. The minimum offer period is 10 business days for qualifying offers in all three lanes, representing a 50 percent reduction from the rule-based minimum prescribed by Rules 13e-4(f)(1)(i) and 14e-1(a).<span class="fn-ref"><a href="#fn11" id="fn-ref-11">11</a><span class="fn-tooltip">17 C.F.R. &sect;&sect; 240.13e-4(f)(1)(i), 240.14e-1(a). The order grants relief from Rules 13e-4(f)(1) and 14e-1(a) and (b) for qualifying offers, halving the applicable minimum from 20 to 10 business days.</span></span></p>
+
+      <p><strong>Lane 1: Regulation 14D third-party tender offers (reporting-company equity).</strong> This lane covers negotiated acquisition tender offers made by a third-party acquirer for all outstanding securities of a reporting company's subject class. Three structural sub-conditions apply in addition to the reporting-company conditions addressed in Section 3.3 below: (i) the offer must be made pursuant to a negotiated merger agreement or similar business combination agreement; (ii) the offer must be made for all outstanding securities of the subject class; and (iii) the target company must file and disseminate its <span class="rule-ref">Schedule 14D-9</span> no later than 5:30 p.m. Eastern time on the first business day after commencement. This lane is likely the highest-volume application of the order in practice.</p>
+
+      <p><strong>Lane 2: Rule 13e-4 issuer self-tender offers (reporting-company equity).</strong> This lane covers partial share repurchase programs conducted by a reporting company for its own equity securities. The structural condition is that the offer be made for <em>less than all</em> outstanding securities of the subject class. This distinguishes the issuer buyback context from the Lane 1 all-or-nothing acquisition framework. Lane 2 offers are also subject to the reporting-company conditions in Section 3.3.</p>
+
+      <p><strong>Lane 3: Tender offers for equity securities of non-reporting companies (Rule 14e-1).</strong> This lane addresses issuers whose equity securities are not registered under Section 12 of the Exchange Act and who are not required to file periodic reports under Section 15(d). To qualify, the offer must be made by the issuer itself or a wholly owned subsidiary. The conditions for this lane are narrower than those applicable to reporting-company offers and are addressed separately in Section 3.4.</p>
+
+      <h3 class="subsection-title" id="sec-3-3">3.3 Conditions Applicable to Reporting-Company Offers (Lanes 1 and 2)</h3>
+
+      <p>The following conditions apply to reporting-company equity tender offers relying on the order, each of which must be satisfied:</p>
+
+      <div class="condition-block">
+        <div class="condition-block-title">Reporting-Company Eligibility Conditions — 2026 Exemptive Order</div>
+        <ol class="condition-list">
+          <li>
+            <div><span class="condition-term">All-cash, fixed price.</span> The consideration must consist solely of cash at a fixed price. Offers involving stock consideration, mixed stock-and-cash structures, contingent value rights, or any non-cash element are categorically excluded and remain subject to the full 20-business-day minimum.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">No going-private transactions.</span> The order does not apply to tender offers subject to <span class="rule-ref">Rule 13e-3</span>, which governs going-private transactions involving affiliated parties.<span class="fn-ref"><a href="#fn12" id="fn-ref-12">12</a><span class="fn-tooltip">17 C.F.R. &sect; 240.13e-3. Rule 13e-3 transactions carry additional substantive protections for minority security holders; the Division has not extended abbreviated period relief to that context.</span></span></div>
+          </li>
+          <li>
+            <div><span class="condition-term">No cross-border exemptions.</span> The offer cannot be made in reliance on the cross-border exemptions provided under <span class="rule-ref">Rules 14d-1(d)</span> and <span class="rule-ref">13e-4(i)</span>.<span class="fn-ref"><a href="#fn13" id="fn-ref-13">13</a><span class="fn-tooltip">17 C.F.R. &sect;&sect; 240.14d-1(d), 240.13e-4(i). Offers for securities of foreign companies conducted under the cross-border framework remain subject to the separate exemptive regime applicable to those transactions.</span></span></div>
+          </li>
+          <li>
+            <div><span class="condition-term">No competing offer at commencement.</span> At the time of the initial public announcement, the subject securities must not already be subject to a separately announced or pending tender offer by another offeror.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Competing offer extension obligation.</span> If a competing tender offer is publicly announced after commencement of an initial tender offer relying on the order, the initial offeror must extend its offer to remain open for at least 20 business days from the original commencement date. This provision restores the full protective period for security holders once a competitive dynamic exists.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Early morning commencement press release.</span> The offer must be announced via widely disseminated press release or wire service no later than 10:00 a.m. Eastern time on the commencement date. The press release must include: (i) the identity of the offeror; (ii) the class of equity security sought; (iii) the amount of consideration offered; (iv) the expiration date; and (v) an active hyperlink to a website where security holders can access all tender offer materials, the letter of transmittal (if any), and related documents.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Price and amount change notices.</span> Any increase or decrease in the percentage of subject securities sought (other than acceptance of an additional amount not exceeding two percent) or change in the consideration offered must be communicated by widely disseminated press release or other public announcement no later than 9:00 a.m. Eastern time on the fifth business day before expiration.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Other material change notices.</span> Any other material change in the terms of the tender offer must be communicated by widely disseminated press release or other public announcement no later than 9:00 a.m. Eastern time on the second business day before expiration.</div>
+          </li>
+        </ol>
+      </div>
+
+      <h3 class="subsection-title" id="sec-3-4">3.4 Conditions Applicable to Non-Reporting Company Offers (Lane 3)</h3>
+
+      <p>The order establishes a separate, narrower set of conditions for tender offers for equity securities of non-reporting companies under <span class="rule-ref">Rule 14e-1</span>. The reporting-company framework, including the competing-offer extension obligation and the press release requirements applicable to Lanes 1 and 2, does not apply to Lane 3. The conditions for Lane 3 are:</p>
+
+      <div class="condition-block">
+        <div class="condition-block-title">Non-Reporting Company Eligibility Conditions — 2026 Exemptive Order</div>
+        <ol class="condition-list">
+          <li>
+            <div><span class="condition-term">Non-reporting issuer status.</span> The issuer must not have a class of securities registered under Section 12 of the Exchange Act and must not be required to file periodic reports pursuant to Section 15(d) of the Exchange Act.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Offeror identity.</span> The tender offer must be made by the issuer itself or by a wholly owned subsidiary of the issuer.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Cash at a fixed price.</span> The consideration must consist only of cash at a fixed price.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Notice for price and amount changes.</span> Any increase or decrease in the percentage of subject securities sought (other than acceptance of an additional amount not exceeding two percent) or change in the consideration offered must be communicated by notice to holders of the subject securities no later than 9:00 a.m. Eastern time on the fifth business day before expiration.</div>
+          </li>
+          <li>
+            <div><span class="condition-term">Notice for other material changes.</span> Any other material change in the terms of the tender offer must be communicated to holders no later than 9:00 a.m. Eastern time on the second business day before expiration.</div>
+          </li>
+        </ol>
+      </div>
+
+      <h3 class="subsection-title" id="sec-3-5">3.5 Expressly Excluded Transactions</h3>
+
+      <p>The following categories of transactions generally fall outside the order's abbreviated-period relief, either because they fail a reporting-company condition, fail the non-reporting company issuer/wholly-owned-subsidiary condition, or involve consideration or transaction structures the order does not cover:</p>
+
+      <ul style="list-style:disc; padding-left:1.5rem; margin-bottom:1rem; line-height:1.75; font-size:0.95rem;">
+        <li style="margin-bottom:0.5rem;">Going-private transactions subject to <span class="rule-ref">Rule 13e-3</span></li>
+        <li style="margin-bottom:0.5rem;">Offers involving non-cash consideration of any kind (including stock, mixed consideration, or contingent value rights)</li>
+        <li style="margin-bottom:0.5rem;">Third-party partial tender offers (Regulation 14D offers for less than all outstanding securities of the subject class)</li>
+        <li style="margin-bottom:0.5rem;">Hostile or unsolicited bids (which by definition are not made pursuant to a negotiated merger agreement or similar agreement)</li>
+        <li style="margin-bottom:0.5rem;">Offers relying on the cross-border exemptions under <span class="rule-ref">Rules 14d-1(d)</span> or <span class="rule-ref">13e-4(i)</span></li>
+      </ul>
+
+      <h3 class="subsection-title" id="sec-3-6">3.6 Reservation of Rights and Anti-Fraud Provisions</h3>
+
+      <p>The order contains two important carve-outs that counsel must communicate clearly to clients.</p>
+
+      <p>First, the order expressly reserves the Division's right to reconsider, modify, or withdraw the relief in the event the Division becomes aware of any material issues stemming from reliance on the order.<span class="fn-ref"><a href="#fn14" id="fn-ref-14">14</a><span class="fn-tooltip">2026 Exemptive Order, supra note 9 (expressly reserving the Division's right to reconsider, modify, or withdraw the order in response to material issues).</span></span> The order is therefore not a permanent or irrevocable feature of the regulatory landscape. Issuers and acquirers who structure transactions around the 10-business-day period assume the risk, however remote, that guidance could change.</p>
+
+      <p>Second, the order makes explicit that offerors relying on the exemption remain fully subject to the anti-fraud and anti-manipulation provisions of the federal securities laws, including Section 10(b) of the Exchange Act, <span class="rule-ref">Rule 10b-5</span>, Section 14(e) of the Exchange Act, and the rules promulgated thereunder. The shortened offer period does not diminish any disclosure obligation or liability standard.</p>
+    </section>
+
+    <!-- ======================== SECTION 4 ======================== -->
+    <section class="section" id="sec-4">
+      <span class="section-number">Section 4</span>
+      <h2 class="section-title">Comparative Analysis</h2>
+
+      <p>The table below places the two instruments side by side across the dimensions most relevant to transaction counsel. Differences in legal form, asset class, offer period, and key conditions are material to structuring decisions and should be reviewed against specific transaction facts.</p>
+
+      <div class="table-wrapper">
+        <table class="compare-table">
+          <caption>Comparison of the 2015 No-Action Letter and the 2026 Exemptive Order</caption>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>2015 No-Action Letter</th>
+              <th>2026 Exemptive Order</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instrument type</td>
+              <td data-label="2015 No-Action Letter">Staff-level no-action relief (enforcement forbearance only; does not modify underlying rules)</td>
+              <td data-label="2026 Exemptive Order">Division-level formal exemptive order granting conditional relief from specified Exchange Act rules (Rules 13e-4(f)(1) and 14e-1(a) and (b)); subject to reservation of rights</td>
+            </tr>
+            <tr>
+              <td>Effective date</td>
+              <td data-label="2015 No-Action Letter">January 23, 2015</td>
+              <td data-label="2026 Exemptive Order">April 16, 2026</td>
+            </tr>
+            <tr>
+              <td>Asset class</td>
+              <td data-label="2015 No-Action Letter">Non-convertible debt securities (investment-grade and non-investment-grade)</td>
+              <td data-label="2026 Exemptive Order">Equity securities of reporting and non-reporting companies</td>
+            </tr>
+            <tr>
+              <td>Minimum offer period</td>
+              <td data-label="2015 No-Action Letter">5 business days (vs. rule-based 20-business-day minimum under Rule 14e-1(a))</td>
+              <td data-label="2026 Exemptive Order">10 business days (vs. rule-based 20-business-day minimum under Rules 13e-4(f)(1)(i) and 14e-1(a))</td>
+            </tr>
+            <tr>
+              <td>Eligible offerors</td>
+              <td data-label="2015 No-Action Letter">Issuer, wholly owned subsidiary, or 100% parent of issuer</td>
+              <td data-label="2026 Exemptive Order">Third-party offeror in a negotiated Reg. 14D transaction for all outstanding securities; reporting-company issuer self-tender under Rule 13e-4 for less than all securities; non-reporting company issuer or wholly owned subsidiary</td>
+            </tr>
+            <tr>
+              <td>Consideration requirement</td>
+              <td data-label="2015 No-Action Letter">Cash, Qualified Debt Securities, or combination</td>
+              <td data-label="2026 Exemptive Order">Cash only, fixed price (no Qualified Debt Securities analog)</td>
+            </tr>
+            <tr>
+              <td>Scope of offer</td>
+              <td data-label="2015 No-Action Letter">"Any and all" of the subject series required (minimum tender conditions permissible)</td>
+              <td data-label="2026 Exemptive Order">All outstanding shares (Reg. 14D); less than all shares (Rule 13e-4); non-reporting company issuer offers subject to separate Lane 3 conditions</td>
+            </tr>
+            <tr>
+              <td>Negotiated transaction requirement</td>
+              <td data-label="2015 No-Action Letter"><span class="tag tag-no">Not required</span> (issuer-driven liability management)</td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-yes">Required</span> for Reg. 14D offers; not applicable for Rule 13e-4 or non-reporting issuer offers</td>
+            </tr>
+            <tr>
+              <td>Consent solicitation</td>
+              <td data-label="2015 No-Action Letter"><span class="tag tag-no">Prohibited</span></td>
+              <td data-label="2026 Exemptive Order">Not addressed (equity context; not applicable)</td>
+            </tr>
+            <tr>
+              <td>Extraordinary transaction bar</td>
+              <td data-label="2015 No-Action Letter"><span class="tag tag-yes">Broad prohibition</span> (M&amp;A, other tenders, concurrent offers for other series, recent material transactions)</td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-no">No bar</span> for Reg. 14D (offer must be pursuant to negotiated M&amp;A agreement); extension obligation if competing offer arises</td>
+            </tr>
+            <tr>
+              <td>Going-private transactions</td>
+              <td data-label="2015 No-Action Letter">Not addressed in letter</td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-no">Explicitly excluded</span> (Rule 13e-3 transactions not eligible)</td>
+            </tr>
+            <tr>
+              <td>Cross-border exemptions</td>
+              <td data-label="2015 No-Action Letter">Not addressed in letter</td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-no">Explicitly excluded</span> (Rules 14d-1(d) and 13e-4(i) offers not eligible)</td>
+            </tr>
+            <tr>
+              <td>Schedule 14D-9 timing</td>
+              <td data-label="2015 No-Action Letter">Not applicable (no Schedule 14D-9 in debt tender context)</td>
+              <td data-label="2026 Exemptive Order">Must be filed and disseminated by 5:30 p.m. ET on first business day after commencement (Reg. 14D offers only)</td>
+            </tr>
+            <tr>
+              <td>Commencement press release deadline</td>
+              <td data-label="2015 No-Action Letter">10:00 a.m. ET on first business day of offer</td>
+              <td data-label="2026 Exemptive Order">10:00 a.m. ET on commencement date</td>
+            </tr>
+            <tr>
+              <td>Price/amount change notice deadline</td>
+              <td data-label="2015 No-Action Letter">At least 5 business days before expiration</td>
+              <td data-label="2026 Exemptive Order">By 9:00 a.m. ET at least 5 business days before expiration</td>
+            </tr>
+            <tr>
+              <td>Other material change notice deadline</td>
+              <td data-label="2015 No-Action Letter">At least 3 business days before expiration</td>
+              <td data-label="2026 Exemptive Order">By 9:00 a.m. ET at least 2 business days before expiration</td>
+            </tr>
+            <tr>
+              <td>Competing offer extension obligation</td>
+              <td data-label="2015 No-Action Letter">Not addressed in letter</td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-cond">Required</span> — initial offeror must extend to 20 business days from original commencement if competing offer is announced</td>
+            </tr>
+            <tr>
+              <td>Anti-fraud provisions</td>
+              <td data-label="2015 No-Action Letter"><span class="tag tag-yes">Fully applicable</span></td>
+              <td data-label="2026 Exemptive Order"><span class="tag tag-yes">Fully applicable</span> (expressly confirmed in order)</td>
+            </tr>
+            <tr>
+              <td>Reservation of rights</td>
+              <td data-label="2015 No-Action Letter">Staff stated it would "monitor developments" and may issue future guidance</td>
+              <td data-label="2026 Exemptive Order">Division expressly reserves right to reconsider, modify, or withdraw</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================== SECTION 5 ======================== -->
+    <section class="section" id="sec-5">
+      <span class="section-number">Section 5</span>
+      <h2 class="section-title">Where Counsel Can Get Tripped Up</h2>
+
+      <h3 class="subsection-title">5.1 Two-Step Merger Structures</h3>
+
+      <p class="lead-sentence">The most commercially significant application of the 2026 Exemptive Order is in the context of negotiated acquisition tender offers structured as the first step of a two-step merger.</p>
+
+      <p>In a two-step merger, an acquirer commences a tender offer for all outstanding shares of the target company and, upon acquiring sufficient shares in the tender offer, consummates a back-end merger (commonly structured to rely on Section 251(h) of the Delaware General Corporation Law or equivalent provisions under other state law) without a separate stockholder vote. The structure is widely used because it can be completed more quickly than a one-step merger requiring a shareholder meeting and proxy process.</p>
+
+      <p>Under the prior 20-business-day regime, the tender offer period imposed a floor on the minimum signing-to-closing timeline regardless of the simplicity of the transaction or the speed with which regulatory approvals could be obtained. Under the order, the minimum tender offer period for a qualifying negotiated acquisition tender offer is 10 business days. This reduction can compress the total transaction timeline by approximately two calendar weeks, reduce the target company's exposure to market price volatility and activist interference during the pendency of the offer, and may reduce the practical window for market disruption in negotiated transactions, although the order restores the full 20-business-day minimum if a competing tender offer emerges.</p>
+
+      <p>Counsel must address the competing offer extension obligation in merger agreement drafting. Should a competing bid emerge after commencement of the initial offer, the initial offeror must extend its tender offer to remain open for at least 20 business days from the original commencement date. Merger agreements should expressly address this contingency in provisions governing the offeror's extension obligations, in the definition of "Expiration Date," and in any matching right or fiduciary out mechanics.</p>
+
+      <h3 class="subsection-title">5.2 Issuer Self-Tender Offers</h3>
+
+      <p>For issuers conducting partial share repurchase programs under Rule 13e-4, the order reduces the minimum offer period by 10 business days. This reduction limits the issuer's exposure to stock price volatility during the offer period and reduces administrative and market risk. The order expressly applies to offers for less than all outstanding shares, which is the standard structure for an issuer buyback tender offer.</p>
+
+      <p>Issuers operating in sectors with elevated volatility or announcing buyback programs during periods of broad market instability will find the compressed timeline particularly useful.</p>
+
+      <h3 class="subsection-title">5.3 The All-Cash, Fixed-Price Threshold and Dutch Auctions</h3>
+
+      <p>The 2026 Exemptive Order requires equity tender offer consideration to consist only of cash at a fixed price. That condition has an important practical consequence: <strong>Dutch auction equity tender offers do not qualify.</strong> A Dutch auction sets the purchase price through a price range and determines the clearing price only after the offer expires; that structure is incompatible with the fixed-price condition because no single purchase price is established at commencement.</p>
+
+      <p>The 2015 No-Action Letter uses a different framework. It permits consideration consisting of cash, Qualified Debt Securities, or a combination, and it permits certain fixed-spread pricing mechanics tied to a benchmark interest rate. But it likewise does not create a general abbreviated-period pathway for Dutch auction structures, price-range structures, stock consideration, mixed consideration, contingent value rights, or exchange offers outside the narrow Qualified Debt Securities framework. For both instruments, the following offer structures remain subject to the rule-based 20-business-day minimum:</p>
+      <ul style="list-style:disc; padding-left:1.5rem; margin-bottom:1rem; line-height:1.75; font-size:0.95rem;">
+        <li style="margin-bottom:0.4rem;">Dutch auction self-tenders or partial tender offers with price ranges</li>
+        <li style="margin-bottom:0.4rem;">Offers involving stock consideration or mixed consideration (cash and stock elections)</li>
+        <li style="margin-bottom:0.4rem;">Offers with contingent value rights or earnout components</li>
+        <li style="margin-bottom:0.4rem;">Exchange offers outside the narrow Qualified Debt Securities framework of the 2015 letter</li>
+      </ul>
+      <p>Transaction counsel structuring M&amp;A deals with stock or mixed consideration must plan around the rule-based 20-business-day minimum. There is no current guidance suggesting relief for those structures is forthcoming.</p>
+
+      <h3 class="subsection-title">5.4 The Schedule 14D-9 Deadline</h3>
+
+      <p>For Regulation 14D offers relying on the 2026 Exemptive Order, the target company's Schedule 14D-9 must be filed with the Commission and disseminated to security holders no later than 5:30 p.m. Eastern time on the first business day after commencement. In the standard 20-business-day tender offer context, the outer limit for the Schedule 14D-9 is 10 business days after commencement. The 2026 order compresses that timeline to one business day.</p>
+
+      <p>Target company counsel must commence preparation of the Schedule 14D-9 in parallel with negotiation of the merger agreement, and the board's recommendation disclosure and any fairness opinion disclosure should be substantially complete before the signing date. Merger agreements where the parties intend to rely on the abbreviated offer period should include covenant provisions expressly requiring the target to cooperate in the preparation of the Schedule 14D-9 on an accelerated schedule, and the target board should be advised at the time of approval that the Schedule 14D-9 filing obligation is effectively a day-one requirement.</p>
+
+      <h3 class="subsection-title">5.5 Press Release and Notice Mechanics</h3>
+
+      <p>The 2015 No-Action Letter and the reporting-company lanes of the 2026 Exemptive Order impose time-specific public announcement requirements that are hard conditions to reliance on abbreviated-period relief. The non-reporting company lane likewise imposes time-specific holder-notice requirements for price, amount, and other material changes. The 10:00 a.m. Eastern commencement deadline and the 9:00 a.m. Eastern notice deadlines applicable to reporting-company offers are not subject to a good faith or substantial compliance standard. Failure to meet a required deadline may make the abbreviated-period relief unavailable for that offer, requiring counsel to analyze whether the offer must be extended to satisfy the otherwise applicable rule-based 20-business-day minimum under Rules 14e-1(a) and 13e-4(f)(1)(i).</p>
+
+      <p>Counsel should ensure that deal teams and communications advisors understand these deadlines as fixed parameters well before the anticipated commencement date. For transactions where commencement will coincide with signing, the press release and commencement documents should be substantially completed in advance.</p>
+
+      <p>Counsel should also confirm the counting convention for the fifth-business-day and second-business-day notice requirements before launch. The order does not elaborate at length on counting methodology, but the safer approach is to align with the 2015 abbreviated-offer convention: the announcement date should be treated as the first day in the applicable period, leaving the offer open for the remaining required business days following the announcement.</p>
+
+      <h3 class="subsection-title">5.6 Documentation of Eligibility</h3>
+
+      <p>Neither the 2015 No-Action Letter nor the 2026 Exemptive Order is self-executing. Reliance on either instrument requires that the offeror satisfy all applicable conditions. Neither instrument amends the Exchange Act or the tender offer rules. The 2015 letter reflects staff-level enforcement forbearance; the 2026 order provides formal but conditional exemptive relief from specified rules. In each case, the rule-based 20-business-day framework remains the default absent strict satisfaction of the applicable conditions. Counsel should document the eligibility analysis in a written memorandum prior to commencement, identifying each applicable condition and confirming satisfaction with reference to the specific transaction facts.</p>
+
+      <h3 class="subsection-title">5.7 The 2015 Letter: Remaining Constraints for Debt Counsel</h3>
+
+      <p>The 2026 Exemptive Order does not address, affect, or supersede the 2015 No-Action Letter. Debt tender offer practice continues to be governed exclusively by the 2015 letter. The NYC Bar's April 2026 recommendations identified conditions that, in the Committee's view, warrant revision; no regulatory action has been taken in response to those recommendations as of the date of this paper.<span class="fn-ref"><a href="#fn15" id="fn-ref-15">15</a><span class="fn-tooltip">NYC Bar Recommendations, supra note 7. The Committee's recommendations address, among other things: the consent solicitation prohibition; the Senior Indebtedness financing condition; the "any and all" requirement; the extraordinary transaction bar; and possible extension of abbreviated period relief to private companies and certain equity-like instruments.</span></span></p>
+    </section>
+
+    <!-- ======================== SECTION 6 ======================== -->
+    <section class="section" id="sec-6">
+      <span class="section-number">Section 6</span>
+      <h2 class="section-title">Corporate Actions and Market Plumbing Implications</h2>
+
+      <p class="lead-sentence">The legal analysis of abbreviated offer period relief is only part of the picture. The operational consequences for exchange agents, depositaries, custodians, and intermediaries are equally significant, and they deserve attention before any shortened-period offer is launched.</p>
+
+      <h3 class="subsection-title">6.1 Compressed Exchange Agent and DTC Setup Timelines</h3>
+
+      <p>In a 20-business-day equity tender offer, the longer offer period gives exchange agents, DTC participants, custodians, and intermediaries more room to identify and correct launch-day setup issues before the offer period is materially consumed. A 10-business-day offer materially reduces that cushion. All parties, including the exchange agent, the information agent, DTC, and the transfer agent, must be operationally ready on or before the commencement date.</p>
+
+      <h3 class="subsection-title">6.2 Client Election Windows at Custodians and Intermediaries</h3>
+
+      <p>Custodian banks and prime brokers routinely impose internal client deadlines, commonly called "street deadlines," that run one to two business days ahead of the legal expiration date. These internal deadlines allow time for instruction processing, DTC position reconciliation, and transmission of tendering instructions through the appropriate DTC participant channels.</p>
+
+      <p>On a 10-business-day offer, a two-business-day street deadline means that beneficial holders effectively have only eight business days from commencement to submit instructions to their intermediary. On a five-business-day debt tender, the effective window for beneficial holders, including holders acting through custodians or other intermediaries, may be as short as three business days. Issuers and acquirers should be aware that the legal expiration date and the operative deadline for a significant portion of their holder base are not the same date. Information agent outreach should begin at the earliest possible point, and offer materials should make clear that beneficial holders may be subject to earlier deadlines imposed by brokers, banks, custodians, or other intermediaries, and should instruct holders to contact their intermediary promptly.</p>
+
+      <h3 class="subsection-title">6.3 Guaranteed Delivery Mechanics</h3>
+
+      <p>The 2015 No-Action Letter requires that abbreviated offers permit tendering through guaranteed delivery, with physical delivery of securities to be completed no later than the close of business on the second business day after expiration. Where guaranteed delivery procedures are made available in an equity tender offer, shortened timelines increase the importance of clear procedures and exchange-agent readiness well before commencement.</p>
+
+      <p>On shortened timelines, the guaranteed delivery period provides a modest extension of the effective tendering window, but exchange agents and counsel should confirm that the guaranteed delivery procedures are clearly set out in the offer materials and that the exchange agent is prepared to process guaranteed delivery submissions promptly after expiration. Any failure in guaranteed delivery processing on a shortened timeline will be difficult to cure.</p>
+
+      <h3 class="subsection-title">6.4 Proration and Odd-Lot Mechanics</h3>
+
+      <p>For partial tender offers subject to Rule 13e-4 (Lane 2 of the 2026 order), if the offer is oversubscribed, the issuer must prorate acceptances among tendering holders on a pro rata basis. Proration calculations are performed by the exchange agent shortly after the expiration date. On a shortened timeline, the period between commencement and the expected proration date is compressed, which increases the operational burden on the exchange agent and transfer agent. Odd-lot tender priority provisions, where offered, add a further layer of complexity. All parties should confirm proration and odd-lot procedures in writing before commencement.</p>
+
+      <h3 class="subsection-title">6.5 Reconciliation Risk</h3>
+
+      <p>Reconciliation risk refers to the possibility that the total number of shares reported as tendered by DTC participants as of the expiration date differs from the issuer's or acquirer's records once all guaranteed delivery submissions and late-received instructions are processed. This risk exists in all tender offers, but on a shortened timeline the consequences of a significant discrepancy are more severe because there is less time to identify and resolve the gap before acceptance and payment.</p>
+
+      <p>The exchange agent, information agent, and transfer agent should establish a clear post-expiration timeline that accounts for DTC participant reports, guaranteed delivery confirmations, and final acceptance determinations. Counsel should ensure that the merger agreement or tender offer agreement addresses the process for determining acceptance quantities and dealing with oversubscription and proration in the event of a discrepancy.</p>
+
+      <h3 class="subsection-title">6.6 Pre-Launch Alignment of All Parties</h3>
+
+      <p>The operational demands of a shortened tender offer require all parties to be aligned before commencement, not after. In a 20-business-day offer, there is time to identify and correct a setup error on day three or four without material consequence. In a 10-business-day offer, a problem identified on day three represents a 30 percent reduction in the effective offer period. In a five-business-day debt tender, day three is the midpoint.</p>
+
+      <p>Before commencement of any abbreviated offer, the following parties should have confirmed their operational readiness in writing: transaction counsel; dealer manager and its counsel; information agent; exchange agent; DTC; the applicable transfer agent; and, for equity offers, the principal custodian banks and prime brokers who are likely to process the bulk of the instruction flow. The press release and commencement documents should be circulated to all operational parties before launch. Communication chains and escalation procedures for issues arising after commencement should be established in advance.</p>
+    </section>
+
+    <!-- ======================== SECTION 7 ======================== -->
+    <section class="section" id="sec-7">
+      <span class="section-number">Section 7</span>
+      <h2 class="section-title">Conclusion</h2>
+
+      <p>The development of abbreviated tender offer period relief over four decades reflects the Division's preference for incremental staff-level and delegated guidance over formal rulemaking as a mechanism for modernizing the tender offer framework. The process has been deliberate and, at times, imperfect. The 2015 No-Action Letter resolved a longstanding inequity in the treatment of investment-grade and non-investment-grade debt issuers and created a rationalized framework for expedited debt liability management, while simultaneously introducing new constraints that, in certain circumstances, left investment-grade issuers with less flexibility than they had under the instruments the letter superseded.</p>
+
+      <p>The 2026 Exemptive Order is a more consequential structural development. By extending abbreviated offer period relief to equity securities for the first time on a broadly available basis, it addresses a persistent asymmetry in the regulatory framework and creates meaningful transaction planning opportunities in the negotiated M&amp;A context. Its practical effect will be most pronounced in two-step merger structures and in issuer self-tender repurchase programs, where the reduction from 20 to 10 business days compresses signing-to-closing timelines and reduces market exposure. The shortened period may reduce the practical window for market disruption in negotiated transactions, although the order restores the full 20-business-day minimum if a competing tender offer is announced after commencement.</p>
+
+      <p>Neither instrument amends the Exchange Act or the tender offer rules. The 2015 letter reflects staff-level enforcement forbearance; the 2026 order provides formal but conditional exemptive relief from specified rules. In each case, the rule-based 20-business-day framework remains the default absent strict satisfaction of the applicable conditions, and both instruments are subject to reconsideration. The practical advice is straightforward: begin eligibility analysis early, prepare required disclosure documents in parallel with transaction documentation, treat the time-specific press release and notice deadlines as non-negotiable, ensure all operational parties are aligned before commencement, and document the eligibility determination in a written contemporaneous record.</p>
+    </section>
+
+    <!-- ======================== ENDNOTES ======================== -->
+    <div class="endnotes" id="endnotes">
+      <div class="endnotes-label">Notes and Citations</div>
+      <ol class="endnote-list">
+        <li id="fn1">
+          <span class="fn-num">1.</span>
+          <span>17 C.F.R. &sect; 240.14e-1(a). <a class="backlink" href="#fn-ref-1" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn2">
+          <span class="fn-num">2.</span>
+          <span>17 C.F.R. &sect; 240.14e-1(b). <a class="backlink" href="#fn-ref-2" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn3">
+          <span class="fn-num">3.</span>
+          <span>SEC No-Action Letter, Goldman, Sachs &amp; Co. (Mar. 26, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Mar. 12, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Oct. 1, 1990). Each letter is referenced in, and expressly superseded by, the 2015 No-Action Letter. <a class="backlink" href="#fn-ref-3" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn4">
+          <span class="fn-num">4.</span>
+          <span>Division of Corporation Finance, U.S. Securities and Exchange Commission, <em>Abbreviated Tender or Exchange Offers for Non-Convertible Debt Securities</em> (Jan. 23, 2015), <a href="https://www.sec.gov/divisions/corpfin/cf-noaction/2015/abbreviated-offers-debt-securities012315-sec14.pdf" target="_blank" rel="noopener">https://www.sec.gov/divisions/corpfin/cf-noaction/2015/abbreviated-offers-debt-securities012315-sec14.pdf</a> [hereinafter 2015 No-Action Letter]. <a class="backlink" href="#fn-ref-4" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn5">
+          <span class="fn-num">5.</span>
+          <span>2015 No-Action Letter, <em>supra</em> note 4 (expressly superseding SEC No-Action Letter, Goldman, Sachs &amp; Co. (Mar. 26, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Mar. 12, 1986); SEC No-Action Letter, Salomon Brothers Inc. (Oct. 1, 1990), and "any similar letters"). <a class="backlink" href="#fn-ref-5" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn6">
+          <span class="fn-num">6.</span>
+          <span>Division of Corporation Finance, U.S. Securities and Exchange Commission, Tender Offer Rules and Schedules, Compliance and Disclosure Interpretations, Question and Answer (Nov. 18, 2016) ("[A]bbreviated offers can have minimum tender conditions"), <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/tender-offer-rules-schedules" target="_blank" rel="noopener">https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/tender-offer-rules-schedules</a>. <a class="backlink" href="#fn-ref-6" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn7">
+          <span class="fn-num">7.</span>
+          <span>Securities Regulation Committee, New York City Bar Association, <em>Recommendations for Exemptive Relief with Respect to the Tender Offer Rules</em> (Apr. 10, 2026), <a href="https://www.nycbar.org/reports/recommendations-to-the-sec-on-tender-offer-rule-exemptive-relief/" target="_blank" rel="noopener">https://www.nycbar.org/reports/recommendations-to-the-sec-on-tender-offer-rule-exemptive-relief/</a> [hereinafter NYC Bar Recommendations]. <a class="backlink" href="#fn-ref-7" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn8">
+          <span class="fn-num">8.</span>
+          <span>Securities Exchange Act of 1934 &sect;&sect; 14(d)(5), 14(d)(8)(C), 36(a), 15 U.S.C. &sect;&sect; 78n(d)(5), 78n(d)(8)(C), 78mm(a). The Commission has delegated this exemptive authority to the Division of Corporation Finance. <em>See</em> 17 C.F.R. &sect; 200.30-1(f)(16). <a class="backlink" href="#fn-ref-8" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn9">
+          <span class="fn-num">9.</span>
+          <span>Division of Corporation Finance, U.S. Securities and Exchange Commission, <em>Exemptive Order for Tender Offers for Equity Securities</em> (Apr. 16, 2026), <a href="https://www.sec.gov/files/rules/exorders/2026/exemptive-order-tender-offers-equity-securities-041626.pdf" target="_blank" rel="noopener">https://www.sec.gov/files/rules/exorders/2026/exemptive-order-tender-offers-equity-securities-041626.pdf</a> [hereinafter 2026 Exemptive Order]. <a class="backlink" href="#fn-ref-9" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn10">
+          <span class="fn-num">10.</span>
+          <span>2026 Exemptive Order, <em>supra</em> note 9. <a class="backlink" href="#fn-ref-10" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn11">
+          <span class="fn-num">11.</span>
+          <span>17 C.F.R. &sect;&sect; 240.13e-4(f)(1)(i), 240.14e-1(a). The order grants relief from Rules 13e-4(f)(1) and 14e-1(a) and (b) for qualifying offers, halving the applicable minimum initial offer period from 20 to 10 business days and establishing compressed notice periods for material changes. <a class="backlink" href="#fn-ref-11" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn12">
+          <span class="fn-num">12.</span>
+          <span>17 C.F.R. &sect; 240.13e-3. Rule 13e-3 applies to transactions that have the purpose or likely effect of causing the equity securities of a reporting issuer to be held by fewer than 300 persons or to be delisted or deregistered, where the issuer or an affiliate is the purchaser. <a class="backlink" href="#fn-ref-12" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn13">
+          <span class="fn-num">13.</span>
+          <span>17 C.F.R. &sect;&sect; 240.14d-1(d), 240.13e-4(i). The cross-border exemptions provide modified regulatory treatment for tender offers where U.S. holders constitute a minority of the subject company's shareholder base. <a class="backlink" href="#fn-ref-13" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn14">
+          <span class="fn-num">14.</span>
+          <span>2026 Exemptive Order, <em>supra</em> note 9 (the order expressly states that the Division "reserves the right to reconsider the position taken herein, to modify it, or to withdraw this order"). <a class="backlink" href="#fn-ref-14" title="Return to text">&#8617;</a></span>
+        </li>
+        <li id="fn15">
+          <span class="fn-num">15.</span>
+          <span>NYC Bar Recommendations, <em>supra</em> note 7. The Committee's recommendations address: eliminating or modifying the condition that the offer not be made in connection with a consent solicitation; modifying the Senior Indebtedness financing condition; eliminating or modifying the "any and all" requirement; modifying the definition of Qualified Debt Securities; modifying the extraordinary transaction bar; reconsidering the treatment of certain equity-like instruments; and extending relief to private companies. <a class="backlink" href="#fn-ref-15" title="Return to text">&#8617;</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer">
+      <strong>Disclaimer.</strong> This white paper is prepared by Ted Nawrocki for informational purposes only and does not constitute legal advice. The analysis contained herein reflects publicly available information as of May 2026. Readers should not act or refrain from acting on the basis of anything contained in this paper without seeking appropriate legal counsel familiar with their particular circumstances. The instruments described in this paper are subject to modification or withdrawal by the Division of Corporation Finance. All regulatory citations have been verified against publicly available sources; however, this paper is not a substitute for independent verification of the applicable legal requirements by qualified counsel. This paper does not create an attorney-client relationship.
+    </div>
+
+  </main>
+</div><!-- end .layout -->
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+(function () {
+
+  /* -------------------------------------------------------
+     1. Mobile TOC toggle
+     ------------------------------------------------------- */
+  var toc      = document.querySelector('.toc-sidebar');
+  var tocList  = document.querySelector('.toc-list');
+
+  if (toc && tocList) {
+    var btn = document.createElement('button');
+    btn.className = 'toc-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'toc-list-inner');
+    btn.innerHTML = 'Contents <em class="toc-toggle-arrow">&#9660;</em>';
+    tocList.id = 'toc-list-inner';
+    toc.insertBefore(btn, tocList);
+
+    btn.addEventListener('click', function () {
+      var open = tocList.classList.toggle('toc-open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    /* Close TOC when a link is tapped on mobile */
+    tocList.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 900) {
+          tocList.classList.remove('toc-open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  /* -------------------------------------------------------
+     2. Active-section tracking in TOC
+     ------------------------------------------------------- */
+  var tocLinks = document.querySelectorAll('.toc-list a');
+  var sections = [];
+
+  tocLinks.forEach(function (link) {
+    var id = link.getAttribute('href').replace('#', '');
+    var el = document.getElementById(id);
+    if (el) sections.push({ id: id, el: el, link: link });
+  });
+
+  function onScroll () {
+    var scrollY = window.scrollY + 120;
+    var active  = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.getBoundingClientRect().top + window.scrollY <= scrollY) {
+        active = sections[i];
+        break;
+      }
+    }
+    tocLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+})();
+</script>
+
+</body>
+</html>
